@@ -6,6 +6,8 @@
     <h1>{{ product.name }}</h1>
     <h2>{{ product.price }}</h2>
     <p>{{ product.description }}</p>
+    <div class="tools"><template data-slot="options"></template></div>
+    <button data-action="model">View in 3D</button>
     <button class="button" data-action="add">Add to bag +</button>
   </div>
 </section>

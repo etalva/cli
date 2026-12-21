@@ -6,10 +6,15 @@
     <div class="row line">
       <img src="{{ image }}" alt="{{ name }}">
       <a href="{{ url }}">{{ name }} × {{ quantity }}</a>
+      <span>{{ options }}</span>
+      <button data-action="edit">Edit</button>
+      <button data-action="minus" aria-label="Decrease quantity">−</button>
+      <button data-action="plus" aria-label="Increase quantity">+</button>
       <strong>{{ subtotal }}</strong>
       <button data-action="remove">Remove</button>
     </div>
   </template>
   <h2 class="row">Total <span>{{ cart.total }}</span></h2>
-  <p>Development preview only. Checkout is disabled.</p>
+  <template data-if="cart.count"><button class="button" data-action="checkout">Checkout →</button></template>
+  <template data-if="shop.development"><p>Development preview only. Checkout is disabled.</p></template>
 </section>

@@ -1,14 +1,21 @@
-<section class="hero">
+<template data-if="hero.enabled"><section class="hero">
   <div>
-    <small>Selection / 01</small>
-    <h1>Everyday<br>rotation.</h1>
+    <small>{{ hero.eyebrow }}</small>
+    <h1>{{ hero.title }}</h1>
+    <p>{{ hero.body }}</p>
     <a class="button" href="{{ featured.url }}">Explore {{ featured.name }} →</a>
   </div>
-  <img src="{{ featured.image }}" alt="{{ featured.name }}">
-</section>
+  <img src="{{ hero.image }}" alt="{{ featured.name }}">
+</section></template>
+<div class="tools">
+  <template data-each="models"><button data-action="model">{{ name }} · View in 3D</button></template>
+</div>
+<template data-slot="before"><template data-snippet="block"></template></template>
 <h2>Shop the collection</h2>
 <div class="grid">
   <template data-each="products">
     <template data-snippet="card"></template>
   </template>
 </div>
+
+<template data-slot="after"><template data-snippet="block"></template></template>

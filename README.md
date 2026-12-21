@@ -18,7 +18,7 @@ etalva --version
 For a pinned installation, use the package attached to a specific release.
 
 ```sh
-npm install -g https://github.com/etalva/cli/releases/download/v0.4.0/etalva-cli-0.4.0.tgz
+npm install -g https://github.com/etalva/cli/releases/download/v0.5.0/etalva-cli-0.5.0.tgz
 ```
 
 ## Help and updates
@@ -72,6 +72,7 @@ Edit `templates/index.html` or `assets/theme.css` and save. The watcher syncs va
 | --- | --- |
 | `etalva theme init DIR` | Copy the bundled starter into a new folder. |
 | `etalva theme check` | Check the current theme offline. |
+| `etalva theme pack` | Export a validated `etalva-theme.json` for a merchant to import in Studio. |
 | `etalva theme info --store HOST` | Check your connection and active revision. |
 | `etalva theme preview --store HOST` | View the current preview locally without uploading files. |
 | `etalva theme dev --store HOST` | Sync local edits and open a private preview bridge. |
@@ -99,3 +100,9 @@ node --test
 ```
 
 Tests use temporary files, a loopback server and simulated API responses. No Etalva account is required.
+
+## Build a Classic theme for a merchant
+
+The starter includes a custom product spotlight, merchant-managed sections, menu and policy actions, two sample 3D viewers, product options, a test bag and payment labels. See the [Classic hook reference](https://developer.etalva.com/themes#actions).
+
+Run `etalva theme pack` in the theme directory. Send the exported file to the shop owner for import in Studio → Settings → Classic store. Move an earlier export before packing again. Only the supported theme files are included. Keep private data out of those files. Pushing a preview never changes a live shop.

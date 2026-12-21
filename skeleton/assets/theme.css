@@ -9,6 +9,19 @@
   color: var(--ink);
   background: var(--paper);
 }
+
+.tools, .spotlight, .feature {display:flex;align-items:center;flex-wrap:wrap;gap:1em;margin-block:1em}
+.tools button,.spotlight button,.detail button:not(.button),select {font:inherit;background:transparent;color:inherit;border:1px solid #18252140;border-radius:2em;text-decoration:none;padding:.55em 1em}
+.tools button:hover,.spotlight button:hover {background:var(--wash)}
+select {display:block;margin-top:4px}
+.spotlight,.feature {background:#f4f3ed;border-radius:20px;padding:4%;gap:5%}
+.spotlight img,.feature img {max-width:32%;max-height:220px;object-fit:contain}
+.feature>div,.spotlight>div {flex:1 1 220px}
+.spotlight h2,.feature h2 {margin:.4em 0}
+.spotlight button {margin:8px}
+.card p {display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.mast .tools {margin:0}
+@media(max-width:500px){.tools,.bag {font-size:.88rem}.mast{gap:.6em}.spotlight img,.feature img{max-width:100%}}
 * { box-sizing: border-box }
 body { max-width: 1440px; padding: 0 var(--gap); margin: auto; overflow-wrap: anywhere }
 a, button { color: inherit; font: inherit; cursor: pointer }
