@@ -16,8 +16,21 @@ etalva --version
 For a pinned installation, use the package attached to a specific release.
 
 ```sh
-npm install -g https://github.com/etalva/cli/releases/download/v0.3.0/etalva-cli-0.3.0.tgz
+npm install -g https://github.com/etalva/cli/releases/download/v0.4.0/etalva-cli-0.4.0.tgz
 ```
+
+## Help and updates
+
+Run `etalva` or `etalva help` to see the command list. Help works offline. Set `NO_COLOR=1` for uncolored output.
+
+```sh
+etalva update --check
+etalva update
+```
+
+The first command only checks the version. The second shows the available release and asks before downloading and installing it globally with npm. Press Enter to decline. The CLI checks the package SHA-256 before installation. No store key is needed. Automated sessions never install updates.
+
+If you have a version older than 0.4.0, repeat the npm installation above once. Restart running previews after updating.
 
 ## Preview your first store
 

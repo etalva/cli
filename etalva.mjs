@@ -9,17 +9,48 @@ import {startBridge,announceBridge,sharePreview} from './bridge.mjs'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const spec = JSON.parse(fs.readFileSync(path.join(here,'contract.json')))
-const usage = `Etalva CLI · Classic themes
-  etalva theme init <directory>       Start with the bundled skeleton
-  etalva theme check                  Validate the current folder offline
-  etalva theme dev --store HOST       Watch and sync a working preview
-  etalva theme preview --store HOST   Open a local bridge without uploading
-  etalva theme share --store HOST     Share a temporary read-only HTTPS preview
-  etalva theme push --store HOST      Save a restorable development version
-  etalva theme pull DIR --store HOST  Recover current preview into a new folder
-  etalva theme info --store HOST      Check access and preview status
-Create a key at https://developer.etalva.com/stores and paste it at the prompt.
-For automation use ETALVA_THEME_TOKEN and ETALVA_STORE.`
+const version=JSON.parse(fs.readFileSync(path.join(here,'package.json'))).version
+const color=process.stdout.isTTY && !('NO_COLOR' in process.env) && process.env.TERM!=='dumb'
+const columns=process.stdout.columns||90
+const blue=text=>color?'\x1b[38;2;41;75;234m'+text+'\x1b[0m':text
+const bold=text=>color?'\x1b[1m'+text+'\x1b[0m':text
+const logo=[
+  '██████  ███████   ▄██▄    ██      ██    ██   ▄██▄',
+  '██         ██    ██  ██   ██      ██    ██  ██  ██',
+  '█████      ██    ██████   ██      ▀█▄  ▄█▀  ██████',
+  '██         ██    ██  ██   ██       ▀█▄▄█▀   ██  ██',
+  '██████     ██    ██  ██   ██████    ▀██▀    ██  ██',
+]
+function command(name,description){
+  const label='etalva '+name
+  return '  '+blue(label)+(columns<78?'\n    ':' '.repeat(Math.max(2,36-label.length)))+description
+}
+const usage=[
+  ...(process.stdout.isTTY && columns>=54 && process.env.TERM!=='dumb'?['',...logo.map(row=>blue('  '+row)),'']:[]),
+  '  '+bold('Etalva CLI')+'  v'+version+'  ·  Classic storefronts',
+  '',bold('  Get started'),
+  command('theme init DIR','Create a starter theme'),
+  command('theme check','Validate this theme offline'),
+  '',bold('  Preview and share'),
+  command('theme preview --store HOST','Preview without uploading'),
+  command('theme dev --store HOST','Watch and sync local changes'),
+  command('theme share --store HOST','Open a temporary read-only link'),
+  command('theme info --store HOST','Check access and preview status'),
+  '',bold('  Versions'),
+  command('theme push --store HOST','Save a development version'),
+  command('theme pull DIR --store HOST','Restore into a new folder'),
+  '',bold('  CLI'),
+  command('update','Check for updates and ask to install'),
+  command('update --check','Check only'),
+  command('help','Show this guide'),
+  command('--version','Show the installed version'),
+  '',
+  '  Get your HOST and store key at',
+  '  '+blue('https://developer.etalva.com/stores'),
+  '  Paste the key at the hidden prompt.',
+  '  Automation uses ETALVA_THEME_TOKEN and ETALVA_STORE.',
+  ''
+].join('\n')
 
 function check(condition, message) {
   if (!condition) throw new Error(message)
@@ -88,10 +119,16 @@ async function secret() {
 
 async function main() {
   const {values,positionals:[group,action,target,...more]} = parseArgs({
-    allowPositionals:true, options:{store:{type:'string'},help:{type:'boolean',short:'h'},version:{type:'boolean',short:'v'}}
+    allowPositionals:true, options:{check:{type:'boolean'},store:{type:'string'},help:{type:'boolean',short:'h'},version:{type:'boolean',short:'v'}}
   })
-  if (values.version) return console.log(JSON.parse(fs.readFileSync(path.join(here,'package.json'))).version)
-  if (values.help || !group) return console.log(usage)
+  if (values.version) return console.log(version)
+  if (values.help || group==='help' || !group) return console.log(usage)
+  if (group==='update') {
+    check(!action && values.store===undefined,'Use etalva update or etalva update --check.')
+    const {update}=await import('./update.mjs')
+    return update(version,{checkOnly:values.check})
+  }
+  check(!values.check,'Use --check with etalva update.')
   check(group==='theme' && !more.length && (!target || ['init','pull'].includes(action)),usage)
   if (action==='init') {
     check(target && !fs.existsSync(target),'Specify a new project directory.')
