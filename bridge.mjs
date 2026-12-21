@@ -40,6 +40,40 @@ export async function startBridge(host,token,transport=fetch) {
   return {server,url:'http://127.0.0.1:'+server.address().port+prefix+'/'}
 }
 
+// Report the bound port only after listen succeeds. Studio builds the loopback
+// URL from these fields. This never opens a tunnel or accepts an upstream URL.
+export function announceBridge(host,token,{server,url},transport=fetch) {
+  if (!/^dev-[a-f0-9]{16}-[a-z0-9]{3,24}\.etalva\.com$/.test(host)) throw Error('Invalid host')
+  const port = server.address().port
+  const bridge = new URL(url).pathname.split('/')[1]
+  let stopped=false, warned=false, timer, closing
+  async function post(action) {
+    const response=await transport('https://developer.etalva.com/cli/stores/'+host,{
+      method:'POST',redirect:'error',signal:AbortSignal.timeout(3500),
+      headers:{Authorization:'Bearer '+token,Accept:'application/json','Content-Type':'application/json'},
+      body:JSON.stringify({action,port,bridge})
+    })
+    if(!response.ok)throw Error('Preview status unavailable')
+  }
+  async function refresh(){
+    try { await post('bridge'); warned=false }
+    catch {
+      if(!warned && !stopped)console.error('Could not update Developer Studio. Use the local link in this terminal.')
+      warned=true
+    }
+    if(!stopped)timer=setTimeout(()=>{pending=refresh()},5000)
+  }
+  let pending=refresh()
+  function stop(){
+    stopped=true
+    clearTimeout(timer)
+    // Serialize close after any outstanding update. A lost disconnect expires automatically.
+    return closing??=pending.then(()=>post('disconnect')).catch(()=>{})
+  }
+  server.once('close',stop)
+  return stop
+}
+
 // Only the current storefront is shared. No inbound connections or arbitrary
 // local ports are exposed. A missed heartbeat ends the server-side grant.
 export async function sharePreview(host,token) {
