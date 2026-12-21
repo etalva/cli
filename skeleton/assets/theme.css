@@ -1,0 +1,51 @@
+/* Fieldwork — edit these tokens or replace the whole stylesheet. */
+:root {
+  --ink: #1d2723;
+  --paper: #fffefa;
+  --wash: #e4ede8;
+  --accent: #cfff85;
+  --gap: clamp(16px, 2vw, 36px);
+  font: 16px/1.5 system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+* { box-sizing: border-box }
+body { max-width: 1440px; padding: 0 var(--gap); margin: auto; overflow-wrap: anywhere }
+a, button { color: inherit; font: inherit; cursor: pointer }
+a { text-decoration: none }
+button { border: none; background: none; text-decoration: underline }
+a:hover { text-decoration: underline }
+.mast, .row, nav, footer { display: flex; align-items: center; gap: 1em; justify-content: space-between; flex-wrap: wrap }
+.mast, footer { padding: var(--gap) 0 }
+.wordmark { font-size: 1.6em; font-weight: 850; letter-spacing: -.055em }
+.bag { padding: .55em 1em; border: 1px solid; border-radius: 3em }
+.hero, .detail { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: var(--gap) }
+.hero { background: var(--wash); border-radius: 24px; padding: 5% }
+h1, h2 { line-height: 1; letter-spacing: -.06em; margin: .4em 0 }
+h1 { font-size: clamp(3rem, 7vw, 7rem) }
+h2 { font-size: clamp(1.6rem, 3vw, 3rem); margin: 1.4em 0 .7em }
+small { letter-spacing: .15em; text-transform: uppercase; font-weight: 700 }
+.button { display: inline-block; background: var(--ink); color: white; padding: 1em 1.5em; border-radius: 4em; text-decoration: none }
+.button:hover { background: var(--accent); color: var(--ink) }
+img { width: 100%; display: block; object-fit: contain; aspect-ratio: 1; border-radius: 16px }
+.hero img { max-height: 58vh; transform: rotate(-10deg); mix-blend-mode: multiply }
+.grid { display: grid; gap: var(--gap); grid-template-columns: repeat(3,minmax(0,1fr)) }
+.card img, .detail img { background: #f2f2ef; padding: 8%; margin-bottom: 1em }
+.card:hover img { background: var(--wash) }
+p { opacity: .78; margin-top: .4em }
+.detail { margin-top: var(--gap) }
+.detail h1 { font-size: clamp(2.4rem, 5vw, 5rem) }
+.cart { max-width: 810px; margin: 3em auto }
+.line, footer { border-top: 1px solid #0002 }
+.line { padding: 1em 0 }
+.line img { width: 75px }
+footer { margin-top: 4em }
+@media (max-width: 760px) {
+  nav { order: 3; width: 100%; font-size: .9rem; justify-content: flex-start }
+  .hero, .detail { grid-template-columns: 1fr }
+  .hero { padding: 8% }
+  .hero img { max-height: 28vh }
+  .grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
+  .row { gap: .4em }
+  .line { justify-content: start; gap: 1em }
+}

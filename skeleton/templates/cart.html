@@ -1,0 +1,15 @@
+<section class="cart">
+  <a href="/">← Continue shopping</a>
+  <h1>Your bag</h1>
+  <template data-if="cart.empty"><p>Your bag is empty.</p></template>
+  <template data-each="items">
+    <div class="row line">
+      <img src="{{ image }}" alt="{{ name }}">
+      <a href="{{ url }}">{{ name }} × {{ quantity }}</a>
+      <strong>{{ subtotal }}</strong>
+      <button data-action="remove">Remove</button>
+    </div>
+  </template>
+  <h2 class="row">Total <span>{{ cart.total }}</span></h2>
+  <p>Development preview only. Checkout is disabled.</p>
+</section>

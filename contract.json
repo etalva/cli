@@ -1,0 +1,6 @@
+{
+  "required": ["theme.json","layout/theme.html","templates/index.html","templates/product.html","templates/collection.html","templates/cart.html","assets/theme.css","snippets/card.html"],
+  "extra": "^(?:snippets|sections)/[a-z0-9-]{1,48}\\.html$",
+  "maxFiles": 32,
+  "maxBytes": 262144
+}

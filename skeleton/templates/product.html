@@ -1,0 +1,11 @@
+<a href="{{ product.collectionUrl }}">← {{ product.category }}</a>
+<section class="detail">
+  <img src="{{ product.image }}" alt="{{ product.name }}">
+  <div>
+    <small>{{ product.category }}</small>
+    <h1>{{ product.name }}</h1>
+    <h2>{{ product.price }}</h2>
+    <p>{{ product.description }}</p>
+    <button class="button" data-action="add">Add to bag +</button>
+  </div>
+</section>

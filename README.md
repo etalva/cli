@@ -1,0 +1,75 @@
+# Etalva CLI
+
+Build Classic storefront themes in your code editor, preview changes on your computer and share a temporary review link. Etalva CLI runs on Node.js 22 or later and has no third-party runtime dependencies.
+
+[Theme guide](https://developer.etalva.com/themes) · [Development stores](https://developer.etalva.com/stores) · [Skeleton theme](https://github.com/etalva/skeleton-theme) · [Releases](https://github.com/etalva/cli/releases)
+
+## Install
+
+Install the current CLI from Etalva with npm.
+
+```sh
+npm install -g https://developer.etalva.com/cli/etalva-cli.tgz
+etalva --version
+```
+
+For a pinned installation, use the package attached to a specific release.
+
+```sh
+npm install -g https://github.com/etalva/cli/releases/download/v0.2.0/etalva-cli-0.2.0.tgz
+```
+
+## Preview your first store
+
+1. Create a [development store](https://developer.etalva.com/stores). It comes with a starter theme, 18 products, four collections and a test bag.
+2. Create a store key in Developer Studio. Copy the hostname without `https://`.
+3. Replace the example hostname below with yours. Paste your key at the hidden prompt.
+
+```sh
+etalva theme preview --store dev-0123456789abcdef-alex.etalva.com
+```
+
+Open the `127.0.0.1` link on the same computer. Keep the terminal running. Press Ctrl+C to close the private bridge.
+
+## Build a theme
+
+```sh
+etalva theme init my-shop
+cd my-shop
+etalva theme check
+etalva theme dev --store dev-0123456789abcdef-alex.etalva.com
+```
+
+Edit `templates/index.html` or `assets/theme.css` and save. The watcher syncs valid changes to the development store and the browser refreshes automatically. Use a separate store if another developer is working on the same preview.
+
+| Command | What it does |
+| --- | --- |
+| `etalva theme init DIR` | Copy the bundled starter into a new folder. |
+| `etalva theme check` | Check the current theme offline. |
+| `etalva theme info --store HOST` | Check your connection and active revision. |
+| `etalva theme preview --store HOST` | View the current preview locally without uploading files. |
+| `etalva theme dev --store HOST` | Sync local edits and open a private preview bridge. |
+| `etalva theme share --store HOST` | Create a temporary read-only HTTPS link. |
+| `etalva theme push --store HOST` | Save the current project as a restorable development version. |
+| `etalva theme pull DIR --store HOST` | Recover the active preview into a new folder. |
+
+Stop the watcher before pushing a milestone or restoring an earlier version. Developer Studio keeps the five most recent saved versions. Use Git for source history.
+
+## Share a preview
+
+Run `etalva theme share --store HOST` in another terminal. Anyone with the link can see the theme files, test catalog and subsequent changes. Share it only with trusted reviewers. Press Ctrl+C in the sharing terminal to revoke the link. If the connection drops, access expires within 15 seconds of the last heartbeat.
+
+## Credentials
+
+Store keys expire after 30 days. Replace or revoke them in Developer Studio. For automation, set `ETALVA_STORE` and inject `ETALVA_THEME_TOKEN` through a secret manager. Keep keys out of command arguments, Git, screenshots and theme files. Use sample data only.
+
+## Run from source
+
+```sh
+git clone https://github.com/etalva/cli.git
+cd cli
+node etalva.mjs --help
+node --test
+```
+
+Tests use temporary files, a loopback server and simulated API responses. No Etalva account is required.

@@ -1,0 +1,14 @@
+<section class="hero">
+  <div>
+    <small>Selection / 01</small>
+    <h1>Everyday<br>rotation.</h1>
+    <a class="button" href="{{ featured.url }}">Explore {{ featured.name }} →</a>
+  </div>
+  <img src="{{ featured.image }}" alt="{{ featured.name }}">
+</section>
+<h2>Shop the collection</h2>
+<div class="grid">
+  <template data-each="products">
+    <template data-snippet="card"></template>
+  </template>
+</div>
