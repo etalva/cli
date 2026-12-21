@@ -1,0 +1,10 @@
+<section class="spotlight">
+  <img src="{{ product.image }}" alt="{{ product.name }}" loading="lazy">
+  <div>
+    <small>{{ block.title }}</small>
+    <h2>{{ product.name }}</h2>
+    <p>{{ block.body }}</p>
+    <a href="{{ product.url }}">{{ product.price }} ↗</a>
+    <button data-action="model">View in 3D</button>
+  </div>
+</section>

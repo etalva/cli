@@ -1,4 +1,6 @@
 {
   "version": 1,
-  "name": "Fieldwork"
+  "name": "Fieldwork",
+  "preview": {"payments":["Visa","Mastercard","iDEAL"]},
+  "blocks": [{"id":"spotlight","name":"Product spotlight","type":"product"}]
 }

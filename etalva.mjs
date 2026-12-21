@@ -31,6 +31,7 @@ const usage=[
   '',bold('  Get started'),
   command('theme init DIR','Create a starter theme'),
   command('theme check','Validate this theme offline'),
+  command('theme pack','Export etalva-theme.json for Studio'),
   '',bold('  Preview and share'),
   command('theme preview --store HOST','Preview without uploading'),
   command('theme dev --store HOST','Watch and sync local changes'),
@@ -82,6 +83,17 @@ function readTheme() {
   check(Object.keys(files).length <= spec.maxFiles, 'Use up to 32 files.')
   let manifest
   try { manifest = JSON.parse(files['theme.json']) } catch { throw new Error('Invalid theme.json') }
+  const ids = new Set(), kinds = ['story','product','collection','note','question']
+  const blocks = manifest?.blocks ?? []
+  check(Array.isArray(blocks) && blocks.length<=12,'Declare up to 12 blocks in theme.json.')
+  for (const block of blocks) {
+    const id = block?.id
+    check(typeof id==='string' && /^[a-z][a-z0-9-]{0,47}$/.test(id) && !ids.has(id) && !kinds.includes(id)
+      && files['sections/'+id+'.html'] && kinds.includes(block.type)
+      && typeof block.name==='string' && block.name.trim() && [...block.name].length<=60,
+      'Each block needs a unique id, name, Classic type and matching sections/{id}.html.')
+    ids.add(id)
+  }
   check(manifest?.version === 1 && typeof manifest.name === 'string' && manifest.name.trim() && [...manifest.name].length <= 60, 'Set version 1 and a name in theme.json.')
   check(files['layout/theme.html'].split('<template data-page></template>').length === 2, 'Include exactly one page slot in layout/theme.html.')
   for (const [file,text] of Object.entries(files)) {
@@ -134,6 +146,12 @@ async function main() {
     check(target && !fs.existsSync(target),'Specify a new project directory.')
     fs.cpSync(path.join(here,'skeleton'),target,{recursive:true,errorOnExist:true,force:false})
     return console.log('Starter created. Enter the directory and run etalva theme check.')
+  }
+  if (action==='pack') {
+    const files = readTheme()
+    check(!fs.existsSync('etalva-theme.json'),'Move the previous etalva-theme.json before packing again.')
+    fs.writeFileSync('etalva-theme.json', JSON.stringify(files), {flag:'wx'})
+    return console.log('Import etalva-theme.json in Studio under Classic storefront.')
   }
   if (action==='check') return console.log('Theme valid · '+Object.keys(readTheme()).length+' files')
   check(['info','push','dev','pull','preview','share'].includes(action),usage)

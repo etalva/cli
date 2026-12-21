@@ -1,0 +1,7 @@
+<section class="feature">
+  <div><h2>{{ block.title }}</h2><p>{{ block.body }}</p>
+    <template data-if="block.url"><a href="{{ block.url }}">{{ block.label }} ↗</a></template>
+  </div>
+  <template data-if="block.image"><img src="{{ block.image }}" alt="" loading="lazy"></template>
+  <template data-each="block.products"><template data-snippet="card"></template></template>
+</section>
