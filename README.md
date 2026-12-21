@@ -16,7 +16,7 @@ etalva --version
 For a pinned installation, use the package attached to a specific release.
 
 ```sh
-npm install -g https://github.com/etalva/cli/releases/download/v0.2.0/etalva-cli-0.2.0.tgz
+npm install -g https://github.com/etalva/cli/releases/download/v0.3.0/etalva-cli-0.3.0.tgz
 ```
 
 ## Preview your first store
@@ -29,7 +29,18 @@ npm install -g https://github.com/etalva/cli/releases/download/v0.2.0/etalva-cli
 etalva theme preview --store dev-0123456789abcdef-alex.etalva.com
 ```
 
-Open the `127.0.0.1` link on the same computer. Keep the terminal running. Press Ctrl+C to close the private bridge.
+Open the `127.0.0.1` link on the same computer. The OS chooses a free local port. Keep the terminal running. Press Ctrl+C to close the private bridge.
+
+On Windows, if Git Bash reports non-interactive use, run `etalva.cmd theme preview --store <hostname>` in PowerShell and paste the store key at the hidden prompt.
+
+### Copy preview links in Developer Studio
+
+Open your store in [Developer Studio](https://developer.etalva.com/stores). After updating the CLI, restart any running previews.
+
+- **Local preview** updates when you run `theme preview` or `theme dev`. The CLI sends the local port and temporary path to Developer Studio every five seconds so the signed-in store owner can copy the URL. Open it on the computer running the CLI.
+- **Tunnel** stays locked until you explicitly run `theme share`. Anyone with the shared link can see the preview. Only share it with trusted reviewers.
+
+Both rows update automatically. If the CLI loses its connection, the last report expires after 15 seconds and disappears on the next refresh.
 
 ## Build a theme
 

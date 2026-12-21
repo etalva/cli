@@ -5,7 +5,7 @@ import {fileURLToPath} from 'node:url'
 import {setTimeout as sleep} from 'node:timers/promises'
 import {createHash} from 'node:crypto'
 import {parseArgs} from 'node:util'
-import {startBridge,sharePreview} from './bridge.mjs'
+import {startBridge,announceBridge,sharePreview} from './bridge.mjs'
 
 const here = path.dirname(fileURLToPath(import.meta.url))
 const spec = JSON.parse(fs.readFileSync(path.join(here,'contract.json')))
@@ -132,14 +132,25 @@ async function main() {
   await send()
   if (!['dev','preview'].includes(action)) return
   const {server,url} = await startBridge(host,token)
+  const stop = announceBridge(host,token,{server,url})
+  let closing = false
+  async function close() {
+    if(closing)return
+    closing = true
+    server.close()
+    await stop()
+    process.exit(0)
+  }
+  for(const signal of ['SIGINT','SIGTERM','SIGHUP'])process.once(signal,close)
   console.log('Private preview on this computer: '+url)
   console.log('Keep this terminal open. Ctrl+C closes the bridge.')
   if (action==='preview') return
   console.log('Watching for changes.')
   const digest = () => createHash('sha256').update(JSON.stringify(files)).digest('hex')
   let last = digest(), warning
-  while (true) {
+  while (!closing) {
     await sleep(1300)
+    if(closing)return
     try { files = readTheme(); warning = null }
     catch (error) {
       if (warning!==error.message) console.error(error.message)
