@@ -1,5 +1,7 @@
 # Etalva CLI
 
+[![Etalva CLI in PowerShell showing all 12 commands for creating, previewing, sharing and updating Classic themes](docs/etalva-cli.png)](docs/etalva-cli.png)
+
 Build Classic storefront themes in your code editor, preview changes on your computer and share a temporary review link. Etalva CLI runs on Node.js 22 or later and has no third-party runtime dependencies.
 
 [Theme guide](https://developer.etalva.com/themes) · [Development stores](https://developer.etalva.com/stores) · [Skeleton theme](https://github.com/etalva/skeleton-theme) · [Releases](https://github.com/etalva/cli/releases)
