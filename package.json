@@ -1,9 +1,9 @@
 {
   "name": "etalva-cli",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "private": true,
   "description": "Etalva Classic theme development CLI",
   "bin": { "etalva": "./etalva.mjs" },
   "engines": { "node": ">=22" },
-  "files": ["etalva.mjs","bridge.mjs","contract.json","skeleton"]
+  "files": ["etalva.mjs","bridge.mjs","update.mjs","contract.json","skeleton"]
 }
