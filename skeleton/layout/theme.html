@@ -1,17 +1,26 @@
 <header class="mast">
-  <a class="wordmark" href="/">{{ shop.name }}</a>
-  <template data-if="layout.header"><nav aria-label="Collections">
-    <template data-each="collections">
-      <a href="{{ url }}">{{ name }}</a>
-    </template>
-  </nav></template>
+  <a class="wordmark" href="/"><template data-if="shop.logo"><img src="{{ shop.logo }}" alt=""></template>{{ shop.name }}</a>
+  <template data-slot="navigation">
+    <nav aria-label="Collections">
+      <template data-if="layout.header">
+      <template data-each="collections">
+        <a href="{{ url }}">{{ name }}</a>
+      </template>
+      </template>
+      <template data-each="navigation.header"><a href="{{ url }}">{{ label }}</a></template>
+    </nav>
+  </template>
   <div class="tools"><button data-action="menu">☰ Menu</button>
   <a class="bag" href="/cart">Bag ({{ cart.count }})</a></div>
 </header>
 <main>
   <template data-page></template>
 </main>
-<footer><strong>{{ shop.name }}</strong><a href="/">All products ↑</a><span>{{ layout.footer }}</span>
-  <div class="tools"><template data-each="payments"><span>{{ name }}</span></template></div>
-  <div class="tools"><template data-each="policies"><button data-action="policy">{{ name }}</button></template></div>
+<footer>
+  <template data-slot="footer">
+    <template data-each="navigation.footer"><a href="{{ url }}">{{ label }}</a></template>
+    <strong>{{ shop.name }}</strong><a href="/">All products ↑</a><span>{{ layout.footer }}</span>
+    <div class="tools"><template data-each="payments"><span>{{ name }}</span></template></div>
+    <div class="tools"><template data-each="policies"><button data-action="policy">{{ name }}</button></template></div>
+  </template>
 </footer>
