@@ -23,7 +23,7 @@ select {display:block;margin-top:4px}
 .mast .tools {margin:0}
 @media(max-width:500px){.tools,.bag {font-size:.88rem}.mast{gap:.6em}.spotlight img,.feature img{max-width:100%}}
 * { box-sizing: border-box }
-body { max-width: 1440px; padding: 0 var(--gap); margin: auto; overflow-wrap: anywhere }
+body { max-width: var(--classic-width,1440px); padding: 0 var(--classic-inset,var(--gap)); margin: auto; overflow-wrap: anywhere }
 a, button { color: inherit; font: inherit; cursor: pointer }
 a { text-decoration: none }
 button { border: none; background: none; text-decoration: underline }
@@ -32,19 +32,19 @@ a:hover { text-decoration: underline }
 .mast, footer { padding: var(--gap) 0 }
 .wordmark { font-size: 1.6em; font-weight: 850; letter-spacing: -.055em }
 .bag { padding: .55em 1em; border: 1px solid; border-radius: 3em }
-.hero, .detail { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: var(--gap) }
-.hero { background: var(--wash); border-radius: 24px; padding: 5% }
+.hero:not(.classic-hero), .detail { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: var(--gap) }
+.hero:not(.classic-hero) { background: var(--wash); border-radius: 24px; padding: 5% }
 h1, h2 { line-height: 1; letter-spacing: -.06em; margin: .4em 0 }
 h1 { font-size: clamp(3rem, 7vw, 7rem) }
 h2 { font-size: clamp(1.6rem, 3vw, 3rem); margin: 1.4em 0 .7em }
 small { letter-spacing: .15em; text-transform: uppercase; font-weight: 700 }
 .button { display: inline-block; background: var(--ink); color: white; padding: 1em 1.5em; border-radius: 4em; text-decoration: none }
 .button:hover { background: var(--accent); color: var(--ink) }
-img { width: 100%; display: block; object-fit: contain; aspect-ratio: 1; border-radius: 16px }
-.hero img { max-height: 58vh; transform: rotate(-10deg); mix-blend-mode: multiply }
+img:not([data-classic-slot] img) { width: 100%; display: block; object-fit: contain; aspect-ratio: 1; border-radius: 16px }
+.hero:not(.classic-hero) img { max-height: 58vh; transform: rotate(-10deg); mix-blend-mode: multiply }
 .grid { display: grid; gap: var(--gap); grid-template-columns: repeat(3,minmax(0,1fr)) }
-.card img, .detail img { background: #f2f2ef; padding: 8%; margin-bottom: 1em }
-.card:hover img { background: var(--wash) }
+.card:not([data-classic-item]) img, .detail img { background: #f2f2ef; padding: 8%; margin-bottom: 1em }
+.card:not([data-classic-item]):hover img { background: var(--wash) }
 p { opacity: .78; margin-top: .4em }
 .detail { margin-top: var(--gap) }
 .detail h1 { font-size: clamp(2.4rem, 5vw, 5rem) }
@@ -55,10 +55,23 @@ p { opacity: .78; margin-top: .4em }
 footer { margin-top: 4em }
 @media (max-width: 760px) {
   nav { order: 3; width: 100%; font-size: .9rem; justify-content: flex-start }
-  .hero, .detail { grid-template-columns: 1fr }
-  .hero { padding: 8% }
-  .hero img { max-height: 28vh }
+  .hero:not(.classic-hero), .detail { grid-template-columns: 1fr }
+  .hero:not(.classic-hero) { padding: 8% }
+  .hero:not(.classic-hero) img { max-height: 28vh }
   .grid { grid-template-columns: repeat(2,minmax(0,1fr)) }
   .row { gap: .4em }
   .line { justify-content: start; gap: 1em }
 }
+
+/* Studio owns the order and individual overrides inside these slots. */
+.wordmark {display:inline-flex;align-items:center;gap:.6em;max-width:100%}
+.wordmark img {width:auto;max-width:min(38vw,180px);max-height:54px;object-fit:contain;aspect-ratio:auto;border-radius:0}
+[data-classic-slot="footer"] {width:100%}
+[data-classic-slot="home"] {--store-tile:var(--wash)}
+.classic-hero:not([data-home-style]) {background:var(--wash);border-radius:24px}
+[data-classic-slot] .classic-heading :is(h1,h2) {margin:0}
+[data-classic-slot] .classic-action, [data-classic-slot] button {text-decoration:none}
+[data-classic-slot] :is(select,input) {margin:0}
+[data-classic-slot] .classic-toolbar :is(input,select,button) {font-family:inherit}
+[data-classic-slot] .classic-lead > :first-child {margin-top:0}
+[data-classic-slot] .classic-photo img {object-fit:contain}

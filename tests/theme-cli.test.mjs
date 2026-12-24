@@ -49,6 +49,15 @@ test('CLI checks local files and sends only theme files to the Etalva endpoint',
   writeFileSync(manifest,saved.replace('"spotlight"','"missing"'))
   assert.equal(run(dir,'check').status,1)
   writeFileSync(manifest,saved)
-  writeFileSync(join(dir,'templates/index.html'),'<script>bad()</script>')
+  const index=join(dir,'templates/index.html')
+  const homepage=readFileSync(index,'utf8')
+  assert.match(homepage,/data-slot="home"/)
+  for(const slot of ['home','navigation','footer']){
+    writeFileSync(index,homepage+'<template data-slot="'+slot+'"></template>')
+    assert.equal(run(dir,'check').status,1)
+  }
+  writeFileSync(index,'<h1>Legacy storefront</h1>')
+  assert.equal(run(dir,'check').status,0)
+  writeFileSync(index,'<script>bad()</script>')
   assert.equal(run(dir,'push').status,1)
 })

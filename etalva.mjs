@@ -96,8 +96,13 @@ function readTheme() {
   }
   check(manifest?.version === 1 && typeof manifest.name === 'string' && manifest.name.trim() && [...manifest.name].length <= 60, 'Set version 1 and a name in theme.json.')
   check(files['layout/theme.html'].split('<template data-page></template>').length === 2, 'Include exactly one page slot in layout/theme.html.')
+  const slots = new Map([['home','templates/index.html'],['navigation','layout/theme.html'],['footer','layout/theme.html']])
   for (const [file,text] of Object.entries(files)) {
     if (!file.endsWith('.html')) continue
+    for (const [,slot] of text.matchAll(/<template\s+data-slot=["'](home|navigation|footer)["']\s*>/gi)) {
+      check(slots.get(slot)===file,'Use each Classic builder slot once in its designated template. Check '+file+'.')
+      slots.delete(slot)
+    }
     check(!/<\s*(script|iframe|object|embed|form|link|style|base|meta|svg|math)\b|\son[a-z]+\s*=|<\?/i.test(text),'Unsupported markup in ' + file)
     for (const [,kind,name] of text.matchAll(/<template\s+data-(snippet|section)="([a-z0-9-]+)"/g)) {
       check(files[kind+'s/'+name+'.html'],'Missing '+kind+' '+name+' in '+file)

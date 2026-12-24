@@ -103,6 +103,8 @@ Tests use temporary files, a loopback server and simulated API responses. No Eta
 
 ## Build a Classic theme for a merchant
 
+CLI 0.6.0 includes the [Classic builder slots](https://developer.etalva.com/themes#builder) for navigation, the editable homepage and the footer. Keep the page placeholder for published content pages. The check and pack commands catch duplicate and misplaced slots. Preview data is illustrative. Verify saved settings on a separate merchant store before handoff.
+
 The starter includes a custom product spotlight, merchant-managed sections, menu and policy actions, two sample 3D viewers, product options, a test bag and payment labels. See the [Classic hook reference](https://developer.etalva.com/themes#actions).
 
 Run `etalva theme pack` in the theme directory. Send the exported file to the shop owner for import in Studio → Settings → Classic store. Move an earlier export before packing again. Only the supported theme files are included. Keep private data out of those files. Pushing a preview never changes a live shop.
