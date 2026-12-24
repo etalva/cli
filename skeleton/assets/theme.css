@@ -40,7 +40,7 @@ h2 { font-size: clamp(1.6rem, 3vw, 3rem); margin: 1.4em 0 .7em }
 small { letter-spacing: .15em; text-transform: uppercase; font-weight: 700 }
 .button { display: inline-block; background: var(--ink); color: white; padding: 1em 1.5em; border-radius: 4em; text-decoration: none }
 .button:hover { background: var(--accent); color: var(--ink) }
-img:not([data-classic-slot] img) { width: 100%; display: block; object-fit: contain; aspect-ratio: 1; border-radius: 16px }
+img:where(:not([data-classic-slot] img, .wordmark img)) { width: 100%; display: block; object-fit: contain; aspect-ratio: 1; border-radius: 16px }
 .hero:not(.classic-hero) img { max-height: 58vh; transform: rotate(-10deg); mix-blend-mode: multiply }
 .grid { display: grid; gap: var(--gap); grid-template-columns: repeat(3,minmax(0,1fr)) }
 .card:not([data-classic-item]) img, .detail img { background: #f2f2ef; padding: 8%; margin-bottom: 1em }
